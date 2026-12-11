@@ -31,6 +31,8 @@
   }
   a{color:var(--gold-bright); text-decoration:none; border-bottom:1px solid var(--line);}
   a:hover{border-bottom-color:var(--gold-bright);}
+
+  /* ---------- custom cursor ---------- */
   #cur-ring, #cur-dot{
     position:fixed; top:0; left:0; pointer-events:none; z-index:999;
     border-radius:50%;
@@ -41,18 +43,27 @@
     border:1px solid var(--gold);
     transition:width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
   }
-  #cur-dot{width:5px; height:5px; background:var(--gold-bright);}
+  #cur-dot{
+    width:5px; height:5px;
+    background:var(--gold-bright);
+  }
   .cur-active #cur-ring{
     width:58px; height:58px;
     background:rgba(201,162,74,0.18);
     border-color:var(--gold-bright);
   }
-  @media (hover:none){#cur-ring,#cur-dot{display:none;} body{cursor:auto;}}
+  @media (hover:none){
+    #cur-ring,#cur-dot{display:none;}
+    body{cursor:auto;}
+  }
+
+  /* ---------- scroll progress ---------- */
   #progress{
     position:fixed; top:0; left:0; height:2px; width:0%;
     background:linear-gradient(90deg,var(--gold),var(--gold-bright));
     z-index:1000;
   }
+
   section{
     max-width:640px;
     margin:0 auto;
@@ -60,10 +71,8 @@
     position:relative;
   }
   .wide{max-width:none; padding:0;}
-  .artwork-details{padding-top:2.5rem; padding-bottom:2.5rem;}
-  .artwork-details table{width:100%; border-collapse:collapse; font-size:1rem; line-height:1.55;}
-  .artwork-details th,.artwork-details td{padding:.75rem .5rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
-  .artwork-details th{width:35%; color:var(--gold-bright); font-weight:400;}
+
+  /* ---------- hero ---------- */
   #hero{
     height:100vh;
     position:relative;
@@ -102,11 +111,17 @@
     letter-spacing:0.01em;
     color:var(--cream);
   }
-  .hero-text p{margin:.6rem 0 0; font-size:1rem; letter-spacing:.03em; color:var(--gold-bright);}
+  .hero-text p{
+    margin:.6rem 0 0;
+    font-size:1rem;
+    letter-spacing:.03em;
+    color:var(--gold-bright);
+  }
   .scroll-cue{
     position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%);
     font-size:.75rem; color:var(--gold); letter-spacing:.08em;
-    z-index:2; opacity:.75;
+    z-index:2;
+    opacity:.75;
   }
   .scroll-cue::after{
     content:""; display:block; width:1px; height:28px; margin:.5rem auto 0;
@@ -119,6 +134,8 @@
     51%{transform-origin:bottom;}
     100%{transform:scaleY(0); transform-origin:bottom;}
   }
+
+  /* floating gold flecks */
   .fleck{
     position:absolute; border-radius:50%;
     background:var(--gold-bright);
@@ -130,6 +147,8 @@
     50%{transform:translateY(-22px) translateX(8px);}
     to{transform:translateY(0) translateX(0);}
   }
+
+  /* ---------- body copy ---------- */
   .eyebrow{
     font-family:'Cormorant Garamond',serif; font-style:italic;
     font-size:1.05rem; color:var(--gold); margin:0 0 .3rem;
@@ -143,45 +162,59 @@
     border-left:2px solid var(--gold);
     padding-left:.9rem;
   }
-  p.body-text{font-size:1.05rem; line-height:1.85; color:#d8cdb8; margin:0 0 1.1rem;}
-  .motif-row{display:flex; align-items:center; gap:2.4rem; margin:2.2rem 0 1.6rem;}
+  p.body-text{
+    font-size:1.05rem;
+    line-height:1.85;
+    color:#d8cdb8;
+    margin:0 0 1.1rem;
+  }
+
+  /* motif section */
+  .motif-row{
+    display:flex; align-items:center; gap:2.4rem; margin:2.2rem 0 1.6rem;
+  }
   .motif-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:.5rem;}
   .motif-col span{font-size:.75rem; letter-spacing:.06em; color:var(--gold);}
   .rects{display:grid; grid-template-columns:repeat(3,10px); gap:4px;}
   .rects div{width:10px; height:16px; background:#cfcabd;}
   .circles{display:grid; grid-template-columns:repeat(3,10px); gap:4px;}
   .circles div{width:10px; height:10px; border-radius:50%; background:var(--rose);}
+
   figure{margin:2.4rem 0;}
-  figure img{width:100%; display:block; border-radius:2px;}
-  figcaption{font-size:.78rem; color:#a69878; margin-top:.5rem; letter-spacing:.02em;}
+  figure img{
+    width:100%; display:block; border-radius:2px;
+  }
+  figcaption{
+    font-size:.78rem; color:#a69878; margin-top:.5rem; letter-spacing:.02em;
+  }
+
   .wipe-wrap{overflow:hidden;}
-  .wipe-wrap img{clip-path:inset(0 100% 0 0); transition:clip-path 1.4s cubic-bezier(.22,.9,.3,1);}
+  .wipe-wrap img{
+    clip-path:inset(0 100% 0 0);
+    transition:clip-path 1.4s cubic-bezier(.22,.9,.3,1);
+  }
   .wipe-wrap.in img{clip-path:inset(0 0 0 0);}
-  footer{border-top:1px solid var(--line); padding:3.5rem 1.5rem 4rem;}
-  footer h3{font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem; color:var(--gold-bright); margin:0 0 1rem;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:3.5rem 1.5rem 4rem;
+  }
+  footer h3{
+    font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem;
+    color:var(--gold-bright); margin:0 0 1rem;
+  }
   footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.6rem;}
   footer li{font-size:.92rem; color:#c9bfa9;}
   footer .note{margin-top:2rem; font-size:.78rem; color:#80745a; max-width:640px;}
+
   ::selection{background:var(--gold); color:#15110d;}
 </style>
 </head>
 <body>
+
 <div id="progress"></div>
 <div id="cur-ring"></div>
 <div id="cur-dot"></div>
-
-<section class="artwork-details" aria-label="Informations sur l’œuvre">
-  <table>
-    <tbody>
-      <tr><th scope="row">Artiste</th><td>Gustav Klimt</td></tr>
-      <tr><th scope="row">Date</th><td>1907–08</td></tr>
-      <tr><th scope="row">Technique</th><td>Huile, feuille d’or et d’argent sur toile</td></tr>
-      <tr><th scope="row">Dimensions</th><td>180 × 180 cm</td></tr>
-      <tr><th scope="row">Lieu</th><td>Belvédère supérieur, Vienne</td></tr>
-      <tr><th scope="row">Période</th><td>Période dorée</td></tr>
-    </tbody>
-  </table>
-</section>
 
 <section id="hero" class="wide">
   <img src="https://theboar.org/wp-content/uploads/2026/09/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" alt="Le Baiser, Gustav Klimt">
@@ -203,6 +236,7 @@
   <p class="eyebrow">Deux grammaires, un seul corps</p>
   <h2>L'opposition qui s'efface</h2>
   <p class="body-text">Klimt oppose d'abord formellement les deux amants avant de les réunir. Le vêtement de l'homme est bâti de rectangles noirs, gris et blancs, nets et anguleux. Celui de la femme se compose de cercles, de spirales et de fleurs aux couleurs vives, aux formes rondes et mouvantes.</p>
+
   <div class="motif-row">
     <div class="motif-col">
       <div class="rects"><div></div><div></div><div></div><div></div><div></div><div></div></div>
@@ -213,6 +247,7 @@
       <span>ELLE</span>
     </div>
   </div>
+
   <p class="body-text">Deux langages visuels distincts, presque deux sexes de signes — mais les deux silhouettes se fondent dans une même forme dorée. L'opposition est posée pour être dépassée : c'est tout le sujet du tableau.</p>
 </section>
 
@@ -254,6 +289,7 @@
 </footer>
 
 <script>
+  // custom cursor with slight lag
   const ring = document.getElementById('cur-ring');
   const dot = document.getElementById('cur-dot');
   let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
@@ -267,9 +303,13 @@
     el.addEventListener('mouseenter', ()=>document.body.classList.add('cur-active'));
     el.addEventListener('mouseleave', ()=>document.body.classList.remove('cur-active'));
   });
+
+  // hero reveal
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     document.getElementById('hero').classList.add('in');
   }));
+
+  // gold flecks in hero
   const hero = document.getElementById('hero');
   for(let i=0;i<10;i++){
     const f=document.createElement('div');
@@ -282,6 +322,8 @@
     f.style.animationDuration=(10+Math.random()*10)+'s';
     hero.appendChild(f);
   }
+
+  // one-time wipe reveal for the Belvedere photo
   const wipe = document.getElementById('wipe1');
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
@@ -289,6 +331,8 @@
     });
   }, {threshold:0.3});
   io.observe(wipe);
+
+  // scroll progress
   const bar = document.getElementById('progress');
   addEventListener('scroll', ()=>{
     const h = document.documentElement;
