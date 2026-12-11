@@ -225,58 +225,6 @@
   <div class="scroll-cue">DÉFILER</div>
 </section>
 
-<section>
-  <p class="eyebrow">Une étreinte hors du temps</p>
-  <h2>Un instant suspendu</h2>
-  <p class="body-text">Dans un espace doré, presque sans repères, deux amants s'enlacent. La jeune femme semble totalement abandonnée au baiser, les yeux clos dans une sorte d'extase silencieuse. L'homme, dont on ne devine que le profil, retient son visage avec une délicatesse presque protectrice, penché vers elle.</p>
-  <p class="body-text">Les deux corps disparaissent sous de longues tuniques couvertes de motifs en mosaïque, agenouillés sur un étroit tapis de fleurs qui évoque les jardins clos du Moyen Âge : un refuge végétal suspendu au bord d'un vide tout en or.</p>
-</section>
-
-<section>
-  <p class="eyebrow">Deux grammaires, un seul corps</p>
-  <h2>L'opposition qui s'efface</h2>
-  <p class="body-text">Klimt oppose d'abord formellement les deux amants avant de les réunir. Le vêtement de l'homme est bâti de rectangles noirs, gris et blancs, nets et anguleux. Celui de la femme se compose de cercles, de spirales et de fleurs aux couleurs vives, aux formes rondes et mouvantes.</p>
-
-  <div class="motif-row">
-    <div class="motif-col">
-      <div class="rects"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-      <span>LUI</span>
-    </div>
-    <div class="motif-col">
-      <div class="circles"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-      <span>ELLE</span>
-    </div>
-  </div>
-
-  <p class="body-text">Deux langages visuels distincts, presque deux sexes de signes — mais les deux silhouettes se fondent dans une même forme dorée. L'opposition est posée pour être dépassée : c'est tout le sujet du tableau.</p>
-</section>
-
-<section>
-  <p class="eyebrow">L'or de Byzance</p>
-  <h2>Une lumière qui vient d'eux</h2>
-  <p class="body-text">Ce chatoiement doré appartient à ce que l'on appelle la « période dorée » de Klimt. La technique de la feuille d'or appliquée directement sur la toile doit beaucoup à un voyage que le peintre fit à Ravenne en 1903, où il découvrit les mosaïques byzantines.</p>
-  <p class="body-text">Aucune source de lumière n'est visible dans le tableau : elle semble émaner du couple lui-même. Seul le vert du pré fleuri vient, par contraste, réchauffer encore cette incandescence amoureuse.</p>
-</section>
-
-<figure class="wide">
-  <div class="wipe-wrap" id="wipe1">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Oberes_Belvedere_mit_Weihnachtsmarkt%2C_Panorama.jpg/800px-Oberes_Belvedere_mit_Weihnachtsmarkt%2C_Panorama.jpg" alt="Le palais du Belvédère supérieur, à Vienne">
-  </div>
-  <figcaption style="max-width:640px;margin-left:auto;margin-right:auto;padding:0 1.5rem;">Le Belvédère supérieur, à Vienne — photo Böhringer Friedrich / Wikimedia Commons, CC BY-SA</figcaption>
-</figure>
-
-<section>
-  <p class="eyebrow">180 × 180 cm</p>
-  <h2>Un tableau carré, un musée précis</h2>
-  <p class="body-text">Achevé en 1908, en plein essor du Jugendstil viennois et de l'esprit « fin de siècle », Le Baiser a un format parfaitement carré. Il est aujourd'hui conservé à l'Österreichische Galerie Belvedere, au Belvédère supérieur de Vienne, où il occupe une place centrale au premier étage.</p>
-</section>
-
-<section>
-  <p class="eyebrow">Un manifeste</p>
-  <h2>L'emblème de la Sécession</h2>
-  <p class="body-text">Par son élégance et son aura à la fois mystique et sensuelle, Le Baiser est devenu l'image la plus reconnaissable de la Sécession viennoise, et l'un des symboles picturaux les plus universellement associés à la Belle Époque européenne.</p>
-</section>
-
 <footer>
   <h3>Sources</h3>
   <ul>
@@ -323,14 +271,6 @@
     hero.appendChild(f);
   }
 
-  // one-time wipe reveal for the Belvedere photo
-  const wipe = document.getElementById('wipe1');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){ wipe.classList.add('in'); io.unobserve(entry.target); }
-    });
-  }, {threshold:0.3});
-  io.observe(wipe);
 
   // scroll progress
   const bar = document.getElementById('progress');
@@ -341,4 +281,3 @@
   });
 </script>
 </body>
-</html>
