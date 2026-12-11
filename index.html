@@ -4,341 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Baiser — Gustav Klimt</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#15110d;
-    --bg-alt:#1c1610;
-    --gold:#c9a24a;
-    --gold-bright:#ecce86;
-    --cream:#ece3d0;
-    --green:#5a6b3f;
-    --rose:#b5694a;
-    --line: rgba(201,162,74,0.35);
+  :root {
+    color-scheme: dark;
+    --bg: #15110d;
+    --gold: #c9a24a;
+    --cream: #ece3d0;
+    --line: rgba(201, 162, 74, .35);
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--cream);
-    font-family:'Jost',sans-serif;
-    font-weight:300;
-    cursor:none;
-    overflow-x:hidden;
+  * { box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: start center;
+    padding: clamp(2rem, 8vh, 5rem) 1.25rem;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: Georgia, serif;
   }
-  a{color:var(--gold-bright); text-decoration:none; border-bottom:1px solid var(--line);}
-  a:hover{border-bottom-color:var(--gold-bright);}
-
-  /* ---------- custom cursor ---------- */
-  #cur-ring, #cur-dot{
-    position:fixed; top:0; left:0; pointer-events:none; z-index:999;
-    border-radius:50%;
-    transform:translate(-50%,-50%);
+  table {
+    width: min(100%, 38rem);
+    border-collapse: collapse;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.5;
   }
-  #cur-ring{
-    width:34px; height:34px;
-    border:1px solid var(--gold);
-    transition:width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
+  th, td {
+    padding: 1rem .75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
   }
-  #cur-dot{
-    width:5px; height:5px;
-    background:var(--gold-bright);
+  th {
+    width: 35%;
+    color: var(--gold);
+    font-weight: 400;
   }
-  .cur-active #cur-ring{
-    width:58px; height:58px;
-    background:rgba(201,162,74,0.18);
-    border-color:var(--gold-bright);
+  @media (max-width: 420px) {
+    th, td { padding: .8rem .5rem; }
+    th { width: 30%; }
   }
-  @media (hover:none){
-    #cur-ring,#cur-dot{display:none;}
-    body{cursor:auto;}
-  }
-
-  /* ---------- scroll progress ---------- */
-  #progress{
-    position:fixed; top:0; left:0; height:2px; width:0%;
-    background:linear-gradient(90deg,var(--gold),var(--gold-bright));
-    z-index:1000;
-  }
-
-  section{
-    max-width:640px;
-    margin:0 auto;
-    padding:5rem 1.5rem;
-    position:relative;
-  }
-  .wide{max-width:none; padding:0;}
-
-  /* ---------- hero ---------- */
-  #hero{
-    height:100vh;
-    position:relative;
-    display:flex;
-    align-items:flex-end;
-    overflow:hidden;
-  }
-  #hero img{
-    position:absolute; inset:0;
-    width:100%; height:100%;
-    object-fit:cover;
-    object-position:50% 30%;
-    opacity:0;
-    transform:scale(1.08);
-    transition:opacity 2.4s ease, transform 2.4s ease;
-    filter:brightness(.78);
-  }
-  #hero.in img{opacity:1; transform:scale(1);}
-  #hero::after{
-    content:"";
-    position:absolute; inset:0;
-    background:linear-gradient(0deg, var(--bg) 0%, rgba(21,17,13,0.15) 45%, rgba(21,17,13,.35) 100%);
-  }
-  .hero-text{
-    position:relative; z-index:2;
-    padding:0 1.5rem 4rem;
-    opacity:0; transform:translateY(16px);
-    transition:opacity 1.6s ease 1.1s, transform 1.6s ease 1.1s;
-  }
-  #hero.in .hero-text{opacity:1; transform:translateY(0);}
-  .hero-text h1{
-    font-family:'Cormorant Garamond',serif;
-    font-weight:600;
-    font-size:clamp(3rem,10vw,6.4rem);
-    margin:0;
-    letter-spacing:0.01em;
-    color:var(--cream);
-  }
-  .hero-text p{
-    margin:.6rem 0 0;
-    font-size:1rem;
-    letter-spacing:.03em;
-    color:var(--gold-bright);
-  }
-  .scroll-cue{
-    position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%);
-    font-size:.75rem; color:var(--gold); letter-spacing:.08em;
-    z-index:2;
-    opacity:.75;
-  }
-  .scroll-cue::after{
-    content:""; display:block; width:1px; height:28px; margin:.5rem auto 0;
-    background:linear-gradient(var(--gold), transparent);
-    animation:drip 2.2s ease-in-out infinite;
-  }
-  @keyframes drip{
-    0%{transform:scaleY(0); transform-origin:top;}
-    50%{transform:scaleY(1); transform-origin:top;}
-    51%{transform-origin:bottom;}
-    100%{transform:scaleY(0); transform-origin:bottom;}
-  }
-
-  /* floating gold flecks */
-  .fleck{
-    position:absolute; border-radius:50%;
-    background:var(--gold-bright);
-    opacity:.55; filter:blur(.3px);
-    animation:float 14s linear infinite;
-  }
-  @keyframes float{
-    from{transform:translateY(0) translateX(0);}
-    50%{transform:translateY(-22px) translateX(8px);}
-    to{transform:translateY(0) translateX(0);}
-  }
-
-  /* ---------- body copy ---------- */
-  .eyebrow{
-    font-family:'Cormorant Garamond',serif; font-style:italic;
-    font-size:1.05rem; color:var(--gold); margin:0 0 .3rem;
-  }
-  h2{
-    font-family:'Cormorant Garamond',serif;
-    font-weight:600;
-    font-size:clamp(1.9rem,4vw,2.6rem);
-    margin:0 0 1.2rem;
-    color:var(--cream);
-    border-left:2px solid var(--gold);
-    padding-left:.9rem;
-  }
-  p.body-text{
-    font-size:1.05rem;
-    line-height:1.85;
-    color:#d8cdb8;
-    margin:0 0 1.1rem;
-  }
-
-  /* motif section */
-  .motif-row{
-    display:flex; align-items:center; gap:2.4rem; margin:2.2rem 0 1.6rem;
-  }
-  .motif-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:.5rem;}
-  .motif-col span{font-size:.75rem; letter-spacing:.06em; color:var(--gold);}
-  .rects{display:grid; grid-template-columns:repeat(3,10px); gap:4px;}
-  .rects div{width:10px; height:16px; background:#cfcabd;}
-  .circles{display:grid; grid-template-columns:repeat(3,10px); gap:4px;}
-  .circles div{width:10px; height:10px; border-radius:50%; background:var(--rose);}
-
-  figure{margin:2.4rem 0;}
-  figure img{
-    width:100%; display:block; border-radius:2px;
-  }
-  figcaption{
-    font-size:.78rem; color:#a69878; margin-top:.5rem; letter-spacing:.02em;
-  }
-
-  .wipe-wrap{overflow:hidden;}
-  .wipe-wrap img{
-    clip-path:inset(0 100% 0 0);
-    transition:clip-path 1.4s cubic-bezier(.22,.9,.3,1);
-  }
-  .wipe-wrap.in img{clip-path:inset(0 0 0 0);}
-
-  footer{
-    border-top:1px solid var(--line);
-    padding:3.5rem 1.5rem 4rem;
-  }
-  footer h3{
-    font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem;
-    color:var(--gold-bright); margin:0 0 1rem;
-  }
-  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.6rem;}
-  footer li{font-size:.92rem; color:#c9bfa9;}
-  footer .note{margin-top:2rem; font-size:.78rem; color:#80745a; max-width:640px;}
-
-  ::selection{background:var(--gold); color:#15110d;}
 </style>
 </head>
 <body>
-
-<div id="progress"></div>
-<div id="cur-ring"></div>
-<div id="cur-dot"></div>
-
-<section id="hero" class="wide">
-  <img src="https://theboar.org/wp-content/uploads/2026/09/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" alt="Le Baiser, Gustav Klimt">
-  <div class="hero-text">
-    <h1>Le Baiser</h1>
-    <p>Gustav Klimt · huile et feuille d'or sur toile · 1907–1908</p>
-  </div>
-  <div class="scroll-cue">DÉFILER</div>
-</section>
-
-<section>
-  <p class="eyebrow">Une étreinte hors du temps</p>
-  <h2>Un instant suspendu</h2>
-  <p class="body-text">Dans un espace doré, presque sans repères, deux amants s'enlacent. La jeune femme semble totalement abandonnée au baiser, les yeux clos dans une sorte d'extase silencieuse. L'homme, dont on ne devine que le profil, retient son visage avec une délicatesse presque protectrice, penché vers elle.</p>
-  <p class="body-text">Les deux corps disparaissent sous de longues tuniques couvertes de motifs en mosaïque, agenouillés sur un étroit tapis de fleurs qui évoque les jardins clos du Moyen Âge : un refuge végétal suspendu au bord d'un vide tout en or.</p>
-</section>
-
-<section>
-  <p class="eyebrow">Deux grammaires, un seul corps</p>
-  <h2>L'opposition qui s'efface</h2>
-  <p class="body-text">Klimt oppose d'abord formellement les deux amants avant de les réunir. Le vêtement de l'homme est bâti de rectangles noirs, gris et blancs, nets et anguleux. Celui de la femme se compose de cercles, de spirales et de fleurs aux couleurs vives, aux formes rondes et mouvantes.</p>
-
-  <div class="motif-row">
-    <div class="motif-col">
-      <div class="rects"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-      <span>LUI</span>
-    </div>
-    <div class="motif-col">
-      <div class="circles"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-      <span>ELLE</span>
-    </div>
-  </div>
-
-  <p class="body-text">Deux langages visuels distincts, presque deux sexes de signes — mais les deux silhouettes se fondent dans une même forme dorée. L'opposition est posée pour être dépassée : c'est tout le sujet du tableau.</p>
-</section>
-
-<section>
-  <p class="eyebrow">L'or de Byzance</p>
-  <h2>Une lumière qui vient d'eux</h2>
-  <p class="body-text">Ce chatoiement doré appartient à ce que l'on appelle la « période dorée » de Klimt. La technique de la feuille d'or appliquée directement sur la toile doit beaucoup à un voyage que le peintre fit à Ravenne en 1903, où il découvrit les mosaïques byzantines.</p>
-  <p class="body-text">Aucune source de lumière n'est visible dans le tableau : elle semble émaner du couple lui-même. Seul le vert du pré fleuri vient, par contraste, réchauffer encore cette incandescence amoureuse.</p>
-</section>
-
-<figure class="wide">
-  <div class="wipe-wrap" id="wipe1">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Oberes_Belvedere_mit_Weihnachtsmarkt%2C_Panorama.jpg/800px-Oberes_Belvedere_mit_Weihnachtsmarkt%2C_Panorama.jpg" alt="Le palais du Belvédère supérieur, à Vienne">
-  </div>
-  <figcaption style="max-width:640px;margin-left:auto;margin-right:auto;padding:0 1.5rem;">Le Belvédère supérieur, à Vienne — photo Böhringer Friedrich / Wikimedia Commons, CC BY-SA</figcaption>
-</figure>
-
-<section>
-  <p class="eyebrow">180 × 180 cm</p>
-  <h2>Un tableau carré, un musée précis</h2>
-  <p class="body-text">Achevé en 1908, en plein essor du Jugendstil viennois et de l'esprit « fin de siècle », Le Baiser a un format parfaitement carré. Il est aujourd'hui conservé à l'Österreichische Galerie Belvedere, au Belvédère supérieur de Vienne, où il occupe une place centrale au premier étage.</p>
-</section>
-
-<section>
-  <p class="eyebrow">Un manifeste</p>
-  <h2>L'emblème de la Sécession</h2>
-  <p class="body-text">Par son élégance et son aura à la fois mystique et sensuelle, Le Baiser est devenu l'image la plus reconnaissable de la Sécession viennoise, et l'un des symboles picturaux les plus universellement associés à la Belle Époque européenne.</p>
-</section>
-
-<footer>
-  <h3>Sources</h3>
-  <ul>
-    <li>Wikipédia (it) — <a href="https://it.wikipedia.org/wiki/Il_bacio_(Klimt)" target="_blank" rel="noopener">« Il bacio (Klimt) »</a></li>
-    <li>Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/Category:The_Kiss_(Gustav_Klimt)" target="_blank" rel="noopener">catégorie « The Kiss (Gustav Klimt) »</a></li>
-    <li>Encyclopædia Britannica — <a href="https://www.britannica.com/topic/The-Kiss-painting-by-Klimt" target="_blank" rel="noopener">« The Kiss »</a></li>
-    <li>Belvedere, Vienne — <a href="https://www.belvedere.at/en" target="_blank" rel="noopener">site officiel du musée</a></li>
-  </ul>
-  <p class="note">Page réalisée à partir de ces sources ; le tableau et sa reproduction photographique sont dans le domaine public.</p>
-</footer>
-
-<script>
-  // custom cursor with slight lag
-  const ring = document.getElementById('cur-ring');
-  const dot = document.getElementById('cur-dot');
-  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-  addEventListener('mousemove', e=>{mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px';});
-  (function loop(){
-    rx += (mx-rx)*0.16; ry += (my-ry)*0.16;
-    ring.style.left=rx+'px'; ring.style.top=ry+'px';
-    requestAnimationFrame(loop);
-  })();
-  document.querySelectorAll('a, figure, #hero').forEach(el=>{
-    el.addEventListener('mouseenter', ()=>document.body.classList.add('cur-active'));
-    el.addEventListener('mouseleave', ()=>document.body.classList.remove('cur-active'));
-  });
-
-  // hero reveal
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    document.getElementById('hero').classList.add('in');
-  }));
-
-  // gold flecks in hero
-  const hero = document.getElementById('hero');
-  for(let i=0;i<10;i++){
-    const f=document.createElement('div');
-    f.className='fleck';
-    const s=1+Math.random()*2.5;
-    f.style.width=f.style.height=s+'px';
-    f.style.left=(Math.random()*100)+'%';
-    f.style.top=(20+Math.random()*60)+'%';
-    f.style.animationDelay=(Math.random()*14)+'s';
-    f.style.animationDuration=(10+Math.random()*10)+'s';
-    hero.appendChild(f);
-  }
-
-  // one-time wipe reveal for the Belvedere photo
-  const wipe = document.getElementById('wipe1');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){ wipe.classList.add('in'); io.unobserve(entry.target); }
-    });
-  }, {threshold:0.3});
-  io.observe(wipe);
-
-  // scroll progress
-  const bar = document.getElementById('progress');
-  addEventListener('scroll', ()=>{
-    const h = document.documentElement;
-    const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
-    bar.style.width = pct+'%';
-  });
-</script>
+<table aria-label="Informations sur Le Baiser">
+  <tbody>
+    <tr><th scope="row">Artiste</th><td>Gustav Klimt</td></tr>
+    <tr><th scope="row">Date</th><td>1907–08</td></tr>
+    <tr><th scope="row">Technique</th><td>Huile, feuille d’or et d’argent sur toile</td></tr>
+    <tr><th scope="row">Dimensions</th><td>180 × 180 cm</td></tr>
+    <tr><th scope="row">Lieu</th><td>Belvédère supérieur, Vienne</td></tr>
+    <tr><th scope="row">Période</th><td>Période dorée</td></tr>
+  </tbody>
+</table>
 </body>
 </html>
